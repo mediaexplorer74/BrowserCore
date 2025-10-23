@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\udayk\Videos\BrowserCore\cef_binary\tests\gtest\src\gtest-all.cc">
+      <Filter>cef_gtest</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\udayk\Videos\BrowserCore\cef_binary\tests\gtest\teamcity\src\teamcity_gtest.cpp">
+      <Filter>cef_gtest</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\udayk\Videos\BrowserCore\cef_binary\tests\gtest\teamcity\src\teamcity_messages.cpp">
+      <Filter>cef_gtest</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="C:\Users\udayk\Videos\BrowserCore\cef_binary\tests\gtest\teamcity\include\teamcity_gtest.h">
+      <Filter>cef_gtest</Filter>
+    </ClInclude>
+    <ClInclude Include="C:\Users\udayk\Videos\BrowserCore\cef_binary\tests\gtest\teamcity\src\teamcity_messages.h">
+      <Filter>cef_gtest</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\udayk\Videos\BrowserCore\cef_binary\tests\gtest\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="cef_gtest">
+      <UniqueIdentifier>{826068C4-4F70-358D-945E-356FC5158973}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

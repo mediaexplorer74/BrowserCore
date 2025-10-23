@@ -35,6 +35,18 @@ namespace BrowserCore
         {
             this.InitializeComponent();
             this.Suspending += this.OnSuspending;
+
+            // Swallow unexpected exceptions in DEBUG so we can log instead of breaking into generated code
+            try
+            {
+                this.UnhandledException += (s, e) =>
+                {
+                    try { System.Diagnostics.Debug.WriteLine("[UnhandledException] " + e.Message + "\n" + e.Exception?.ToString()); } catch { }
+                    // Prevent Debugger.Break() in auto-generated handlers
+                    e.Handled = true;
+                };
+            }
+            catch { }
         }
 
         /// <summary>

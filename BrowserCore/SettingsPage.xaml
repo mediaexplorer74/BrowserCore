@@ -1,0 +1,184 @@
+<Page
+    x:Class="BrowserCore.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:BrowserCore"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#4285F4" Height="60">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="BackButton" Grid.Column="0" Width="50" Height="50" 
+                        Background="Transparent" BorderBrush="Transparent"
+                        Click="BackButton_Click" Margin="10,5">
+                    <SymbolIcon Symbol="Back" Foreground="White"/>
+                </Button>
+
+                <TextBlock Grid.Column="1" Text="Settings" FontSize="24" FontWeight="Light" 
+                           Foreground="White" VerticalAlignment="Center" Margin="10,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Settings Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+
+                <!-- General Section -->
+                <TextBlock Text="General" FontSize="18" FontWeight="SemiBold" 
+                           Foreground="#4285F4" Margin="0,0,0,10"/>
+
+                <!-- Homepage Setting -->
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="Homepage" FontSize="16" Margin="0,0,0,5"/>
+                    <TextBox x:Name="HomepageTextBox" PlaceholderText="Enter homepage URL" 
+                             Text="https://www.google.com" Margin="0,0,0,5"/>
+                    <Button x:Name="SetHomepageButton" Content="Set as Homepage" 
+                            Background="#4285F4" Foreground="White" BorderBrush="Transparent"
+                            Click="SetHomepageButton_Click"/>
+                </StackPanel>
+
+                <!-- Search Engine -->
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="Default Search Engine" FontSize="16" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="SearchEngineComboBox" Width="300" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="Google" IsSelected="True" Tag="https://www.google.com/search?q="/>
+                        <ComboBoxItem Content="Bing" Tag="https://www.bing.com/search?q="/>
+                        <ComboBoxItem Content="Yahoo" Tag="https://search.yahoo.com/search?p="/>
+                        <ComboBoxItem Content="DuckDuckGo" Tag="https://duckduckgo.com/?q="/>
+                    </ComboBox>
+                </StackPanel>
+
+                <!-- Privacy and Security Section -->
+                <TextBlock Text="Privacy and Security" FontSize="18" FontWeight="SemiBold" 
+                           Foreground="#4285F4" Margin="0,20,0,10"/>
+
+                <!-- JavaScript -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ToggleSwitch x:Name="JavaScriptToggle" Header="Enable JavaScript" 
+                                  IsOn="True" OnContent="On" OffContent="Off" Width="200"/>
+                </StackPanel>
+
+                <!-- Pop-ups -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ToggleSwitch x:Name="PopupsToggle" Header="Block pop-ups" 
+                                  IsOn="True" OnContent="Blocked" OffContent="Allowed" Width="200"/>
+                </StackPanel>
+
+                <!-- Cookies -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <ToggleSwitch x:Name="CookiesToggle" Header="Accept cookies" 
+                                  IsOn="True" OnContent="Accept" OffContent="Block" Width="200"/>
+                </StackPanel>
+
+                <!-- Clear Data Section -->
+                <TextBlock Text="Clear Browsing Data" FontSize="18" FontWeight="SemiBold" 
+                           Foreground="#4285F4" Margin="0,20,0,10"/>
+
+                <StackPanel Margin="0,0,0,20">
+                    <CheckBox x:Name="ClearHistoryCheckBox" Content="Browsing history" IsChecked="True" Margin="0,5"/>
+                    <CheckBox x:Name="ClearCookiesCheckBox" Content="Cookies and site data" IsChecked="True" Margin="0,5"/>
+                    <CheckBox x:Name="ClearCacheCheckBox" Content="Cached images and files" IsChecked="True" Margin="0,5"/>
+                    <CheckBox x:Name="ClearPasswordsCheckBox" Content="Saved passwords" Margin="0,5"/>
+
+                    <Button x:Name="ClearDataButton" Content="Clear Data" 
+                            Background="#EA4335" Foreground="White" BorderBrush="Transparent"
+                            Margin="0,10,0,0" Click="ClearDataButton_Click"/>
+                </StackPanel>
+
+                <!-- Advanced Section -->
+                <TextBlock Text="Advanced" FontSize="18" FontWeight="SemiBold" 
+                           Foreground="#4285F4" Margin="0,20,0,10"/>
+
+                <!-- User Agent -->
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="User Agent" FontSize="16" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="UserAgentComboBox" Width="300" HorizontalAlignment="Left">
+                        <ComboBoxItem Content="Default (Internet Explorer Mobile)" IsSelected="True"/>
+                        <ComboBoxItem Content="Chrome Mobile"/>
+                        <ComboBoxItem Content="Firefox Mobile"/>
+                        <ComboBoxItem Content="Desktop Chrome"/>
+                        <ComboBoxItem Content="Custom"/>
+                    </ComboBox>
+                    <TextBox x:Name="CustomUserAgentTextBox" PlaceholderText="Enter custom user agent..." 
+                             Margin="0,5,0,0" Visibility="Collapsed"/>
+                </StackPanel>
+
+                <!-- Prerender Fallback -->
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="Prerender Fallback" FontSize="16" Margin="0,0,0,5"/>
+                    <ToggleSwitch x:Name="PrerenderToggle" Header="Enable prerender for sparse pages" 
+                                  IsOn="False" OnContent="On" OffContent="Off" Width="300"/>
+                    <TextBlock Text="Prerender endpoint (use {url} placeholder or ?url= appended)" 
+                               FontSize="12" Foreground="#666" Margin="0,8,0,2"/>
+                    <TextBox x:Name="PrerenderEndpointTextBox" 
+                             PlaceholderText="https://your-prerender.service/render?url={url}"/>
+                    <Button x:Name="PrerenderSaveButton" Content="Save Prerender Endpoint" 
+                            Background="#4285F4" Foreground="White" BorderBrush="Transparent"
+                            Margin="0,8,0,0" Click="PrerenderSaveButton_Click"/>
+
+                    <!-- Test Prerender -->
+                    <TextBlock Text="Test prerender" FontSize="14" FontWeight="SemiBold" Margin="0,16,0,6"/>
+                    <TextBox x:Name="TestUrlTextBox" PlaceholderText="Enter a URL, or leave empty to use current page"/>
+                    <Button x:Name="TestPrerenderButton" Content="Test prerender" 
+                            Background="Transparent" BorderBrush="#4285F4" Foreground="#4285F4"
+                            Margin="0,8,0,0" Click="TestPrerenderButton_Click"/>
+
+                    <!-- Thresholds -->
+                    <TextBlock Text="Sparse detection thresholds" FontSize="14" FontWeight="SemiBold" Margin="0,16,0,6"/>
+                    <StackPanel Orientation="Horizontal">
+                        <StackPanel Width="120">
+                            <TextBlock Text="Text chars" FontSize="12"/>
+                            <TextBox x:Name="ThresholdTextCharsTextBox" PlaceholderText="160"/>
+                        </StackPanel>
+                        <StackPanel Width="120" Margin="10,0,0,0">
+                            <TextBlock Text="Text blocks" FontSize="12"/>
+                            <TextBox x:Name="ThresholdTextBlocksTextBox" PlaceholderText="5"/>
+                        </StackPanel>
+                        <StackPanel Width="120" Margin="10,0,0,0">
+                            <TextBlock Text="Nodes" FontSize="12"/>
+                            <TextBox x:Name="ThresholdNodesTextBox" PlaceholderText="60"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button x:Name="SaveThresholdsButton" Content="Save thresholds"
+                            Background="#4285F4" Foreground="White" BorderBrush="Transparent" Margin="0,8,0,0"
+                            Click="SaveThresholdsButton_Click"/>
+                </StackPanel>
+
+                <!-- Download Location -->
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="Download Location" FontSize="16" Margin="0,0,0,5"/>
+                    <TextBox x:Name="DownloadLocationTextBox" IsReadOnly="True" 
+                             Text="Phone/Downloads" Margin="0,0,0,5"/>
+                    <Button x:Name="ChangeDownloadLocationButton" Content="Change Location" 
+                            Background="Transparent" BorderBrush="#4285F4" Foreground="#4285F4"
+                            Click="ChangeDownloadLocationButton_Click"/>
+                </StackPanel>
+
+                <!-- About Section -->
+                <TextBlock Text="About" FontSize="18" FontWeight="SemiBold" 
+                           Foreground="#4285F4" Margin="0,20,0,10"/>
+
+                <StackPanel Margin="0,0,0,20">
+                    <TextBlock Text="Chromium Browser for Windows Phone" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="Version 1.0.0" FontSize="14" Foreground="#666" Margin="0,5,0,0"/>
+                    <TextBlock Text="Built with modern web standards support" FontSize="12" Foreground="#999" Margin="0,5,0,0"/>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

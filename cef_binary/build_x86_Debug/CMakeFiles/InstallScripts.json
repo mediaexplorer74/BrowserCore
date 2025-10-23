@@ -1,0 +1,12 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/cmake_install.cmake",
+		"C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/libcef_dll_wrapper/cmake_install.cmake",
+		"C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/cefsimple/cmake_install.cmake",
+		"C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/gtest/cmake_install.cmake",
+		"C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/ceftests/cmake_install.cmake",
+		"C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/cefclient/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
