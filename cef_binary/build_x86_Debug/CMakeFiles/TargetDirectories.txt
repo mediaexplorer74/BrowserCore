@@ -1,7 +1,0 @@
-C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/CMakeFiles/ALL_BUILD.dir
-C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/CMakeFiles/ZERO_CHECK.dir
-C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/libcef_dll_wrapper/CMakeFiles/libcef_dll_wrapper.dir
-C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/cefsimple/CMakeFiles/cefsimple.dir
-C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/gtest/CMakeFiles/cef_gtest.dir
-C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/ceftests/CMakeFiles/ceftests.dir
-C:/Users/udayk/Videos/BrowserCore/cef_binary/build_x86_Debug/tests/cefclient/CMakeFiles/cefclient.dir
